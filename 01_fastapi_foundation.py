@@ -60,3 +60,39 @@ async def request_info(request: Request):
         "path_params": request.path_params,
         "query_params": dict(request.query_params),
     }
+
+@app.get(
+    "/orders/active",
+    summary="Get Active Orders",
+    description=(
+        "Returns all orders that are currently being prepared" ' '
+        "or are out for delivery"
+    ),
+    tags=["orders"],
+    response_description="List of active order objects",
+    deprecated=False
+)
+def get_active_order():
+    """This docstring also apprears in docs"""
+    return {
+        "active_orders": [
+            {"id": 1, "item": "Masala Dosa", "status":"out_for_delivery"}
+        ]
+    }
+
+@app.get("/restaurants", tags=["Restaurants"])
+def list_restro():
+    """another docstring for another endpoint"""
+    return {
+        "restaurants": [
+            {"test": "test"}
+        ]
+    }
+@app.get("/restaurants/delhi", tags=["Restaurants"])
+def list_restro_delhi():
+    """another docstring for another endpoint"""
+    return {
+        "restaurants": [
+            {"test": "test"}
+        ]
+    }
