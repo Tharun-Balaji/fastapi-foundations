@@ -8,3 +8,17 @@ wheels/
 
 # Virtual environments
 .venv
+.venv/
+venv/
+# Python cache and build output
+*.py[cod]
+*.egg-info/
+# Secrets and local files
+.env
+*.log
+*.bak
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
