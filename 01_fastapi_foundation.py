@@ -5,8 +5,8 @@ from fastapi import requests
 app = FastAPI(
     title="Swiggy order services",
     description=(
-        'Internal API for managing orders'
-        'Handle creation, tracking of delivery system'
+       "Internal API for managing orders"
+              "Handle creation, tracking of delivery systems"
     ),
     version="1.0.0",
     docs_url="/docs",
@@ -16,14 +16,36 @@ app = FastAPI(
 
 @app.get("/")
 def read_root():
-    """Root endpoint - health check"""
-    return {"message": "Welcome to the FastAPI application!", "satus": "healthy"}
+    """Root endpoint - Health check"""
+    # FastAPI converts this dict into JSON
+    return {"message": "Welcome to swiggy Order service", "status": "healthy"}
 
-@app.get('/about')
+@app.get("/about")
 def about():
-    """About endpoint - returns information about the API"""
+    """Returns API metadata"""
     return {
-        "name": "Swiggy Order Services",
-        "version": "1.0.0",
-        "description": "Internal API for managing orders and tracking delivery system."
+        "service": "order-service",
+        "team":"backend platform",
+        "region": "ap-south-1",
+        "version": "1.2.2"
+    }
+
+
+@app.get("/orders")
+def list_orders():
+    """List recent orders"""
+    return {
+        "orders": [
+            {"id": 1, "item": "Butter Chicken", "status":"delivered" },
+            {"id": 2, "item": "Masala Dosa", "status":"preparing" },
+            {"id": 3, "item": "Paneer Tikka", "status":"delivered" },
+        ]
+    }
+
+@app.get("/orders/status")
+def order_status():
+    """Get order status"""
+    return {
+        "total_today": 2_340_23,
+        "top_city": "Bengaluru"
     }
